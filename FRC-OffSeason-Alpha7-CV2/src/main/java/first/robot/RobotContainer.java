@@ -63,9 +63,6 @@ import first.robot.subsystems.drive.ModuleIO;
 import first.robot.subsystems.drive.ModuleIOSim;
 import first.robot.subsystems.drive.ModuleIOTalonFX;
 import first.robot.subsystems.vision.Vision;
-import first.robot.subsystems.vision.VisionIO;
-import first.robot.subsystems.vision.VisionIOLimelight;
-
 import static first.robot.Constants.ActiveFloorConstants.*;
 import static first.robot.Constants.OperatorConstants.*;
 import static first.robot.Constants.ShooterConstants.*;
@@ -87,7 +84,7 @@ public class RobotContainer {
   private final ActiveFloor activeFloor;
 
   private final CANRangeSensor indexerCANRange;
-  private final Vision vision;
+  //private final Vision vision;
 
   // Controller. CommandGamepad uses controller-agnostic names: faceDown/faceRight/faceLeft/faceUp
   // are A/B/X/Y on an Xbox pad.
@@ -233,13 +230,7 @@ public class RobotContainer {
 
         
                 }
-                
-    vision = switch (Constants.getMode()) {
-        case REAL -> new Vision(new VisionIOLimelight(klimelightName, kROBOT_TO_CAMERA),
-        drive::addVisionMeasurement, drive::getRotation, drive::getYawRateRadPerSec);
-        default -> new Vision(new VisionIO() {},
-        drive::addVisionMeasurement, drive::getRotation, drive::getYawRateRadPerSec);
-    };
+              
     
     
     manualBackupAndShootCommand = new first.robot.commands.manualAutons.manualBackupAndShootCommand(activeFloor, indexer, shooter, drive);
